@@ -1,0 +1,23 @@
+import discord
+import os
+
+intents = discord.Intents.default()
+intents.members = True
+
+bot = discord.Client(intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'{bot.user} está online!')
+
+@bot.event
+async def on_member_join(member):
+    channel = member.guild.system_channel
+
+    if channel:
+        await channel.send(
+            f"👋 Bem-vindo(a) {member.mention "
+            f"ao servidor Los Congelados! ❄️"
+        )
+
+bot.run(os.getenv("DISCORD_TOKEN"))
